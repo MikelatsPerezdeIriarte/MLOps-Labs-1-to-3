@@ -84,15 +84,16 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      uses: actions/checkout@v4
-      uses: astral-sh/setup-uv@v5
-      run: uv python install 3.13
-      run: uv sync --locked --dev
-      env:
-        MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-        MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-        DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      run: uv run modal deploy modal_app.py
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.13
+      - run: uv sync --locked --dev
+      - name: Deploy backend to Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: uv run modal deploy modal_app.py
 
   # ---------- Lab 2: deploy GUI ----------
   deploy-gui:
@@ -100,12 +101,13 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      uses: actions/checkout@v4
-      uses: astral-sh/setup-uv@v5
-      run: uv python install 3.13
-      run: uv sync --locked --dev
-      env:
-        MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-        MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-        BACKEND_API_URL: ${{ secrets.BACKEND_API_URL }}
-      run: uv run modal deploy gui_app.py
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.13
+      - run: uv sync --locked --dev
+      - name: Deploy GUI to Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          BACKEND_API_URL: ${{ secrets.BACKEND_API_URL }}
+        run: uv run modal deploy gui_app.py

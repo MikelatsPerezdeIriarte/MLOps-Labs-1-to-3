@@ -3,6 +3,7 @@
 import tempfile
 from unittest.mock import Mock, patch
 
+import requests
 from PIL import Image
 
 from gui.app import classify_image
@@ -30,7 +31,7 @@ def test_classify_image_none() -> None:
 
 @patch("gui.app.requests.post")
 def test_classify_image_api_error(mock_post: Mock) -> None:
-    mock_post.side_effect = Exception("Connection refused")
+    mock_post.side_effect = requests.exceptions.ConnectionError("Connection refused")
 
     with tempfile.NamedTemporaryFile(suffix=".jpg") as tmp:
         Image.new("RGB", (10, 10), "white").save(tmp.name)

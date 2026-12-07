@@ -1,4 +1,4 @@
-.PHONY: install lint format format-check test all run-api clean docker-build docker-run run-gui
+.PHONY: install lint format format-check test all run-api clean docker-build docker-run run-gui train search select-model test-classifier
 
 install:
 	uv sync --locked
@@ -32,3 +32,12 @@ docker-run:
 
 run-gui:
 	API_URL=http://localhost:8000 uv run python gui/app.py
+
+train:
+	uv run --env-file .env python -m train.search
+
+select-model:
+	uv run --env-file .env python -m scripts.select_model
+
+test-classifier:
+	uv run pytest tests/test_classifier.py tests/test_model_artifacts.py -v

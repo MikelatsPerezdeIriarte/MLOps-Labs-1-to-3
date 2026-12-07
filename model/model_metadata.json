@@ -1,0 +1,8 @@
+{
+  "registered_model": "workspace.default.lab3_pet_classifier",
+  "version": "2",
+  "run_id": "6658e6da5fba40c38ca7afb8a9058708",
+  "val_accuracy": 0.8899456521739131,
+  "test_accuracy": 0.8716271463614064,
+  "onnx_size_bytes": 44871437
+}

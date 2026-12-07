@@ -5,3 +5,8 @@ __pycache__/
 .coverage
 htmlcov/
 .env
+data/
+mlflow.db
+mlruns/
+plots/
+results/

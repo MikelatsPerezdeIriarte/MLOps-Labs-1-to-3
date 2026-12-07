@@ -20,6 +20,11 @@ jobs:
       - run: make format-check
       - run: make lint
       - run: make test
+      - name: Check model artifacts
+        run: |
+          test -f model/model.onnx
+          test -f model/class_labels.json
+          test -f model/model_metadata.json
 
   # ---------- Lab 2: Docker build, smoke test, push ----------
   docker:

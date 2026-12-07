@@ -22,9 +22,9 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(application: FastAPI):
     """Load the ONNX classifier once at startup."""
-    app.state.classifier = ONNXClassifier(num_threads=2)
+    application.state.classifier = ONNXClassifier(num_threads=2)
     yield
 
 

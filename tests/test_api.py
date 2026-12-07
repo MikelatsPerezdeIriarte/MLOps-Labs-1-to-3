@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from api.api import app
-from mylib.image_ops import CLASS_NAMES
 
 
 def _image_bytes() -> io.BytesIO:

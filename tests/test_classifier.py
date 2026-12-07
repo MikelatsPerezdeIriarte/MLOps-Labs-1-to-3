@@ -1,7 +1,5 @@
 """Tests for the ONNX classifier."""
 
-from pathlib import Path
-
 import pytest
 from PIL import Image
 
@@ -9,7 +7,7 @@ from mylib.classifier import ONNXClassifier
 
 
 @pytest.fixture(scope="module")
-def classifier() -> ONNXClassifier:
+def onnx_classifier() -> ONNXClassifier:
     return ONNXClassifier()
 
 

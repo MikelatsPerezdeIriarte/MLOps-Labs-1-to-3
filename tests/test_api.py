@@ -42,10 +42,12 @@ def test_predict_endpoint() -> None:
             files={"file": ("test.jpg", _image_bytes(), "image/jpeg")},
         )
         assert response.status_code == 200
-        labels_path = Path(__file__).resolve().parent.parent / "model" / "class_labels.json"
+        labels_path = (
+            Path(__file__).resolve().parent.parent / "model" / "class_labels.json"
+        )
         with open(labels_path, encoding="utf-8") as f:
             real_class_names = json.load(f)
-            
+
         predicted = response.json()["predicted_class"]
         assert predicted in real_class_names
 

@@ -28,9 +28,7 @@ class ONNXClassifier:
         if not model_path.exists():
             raise FileNotFoundError(f"ONNX model not found: {model_path}")
         if not labels_path.exists():
-            raise FileNotFoundError(
-                f"Class labels not found: {labels_path}"
-            )
+            raise FileNotFoundError(f"Class labels not found: {labels_path}")
 
         sess_options = ort.SessionOptions()
         sess_options.intra_op_num_threads = num_threads

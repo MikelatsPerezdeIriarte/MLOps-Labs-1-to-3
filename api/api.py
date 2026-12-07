@@ -64,9 +64,7 @@ def health(request: Request) -> dict[str, str]:
 
 async def _read_image(file: UploadFile) -> Image.Image:
     """Validate and read an uploaded image."""
-    if file.content_type is None or not file.content_type.startswith(
-        "image/"
-    ):
+    if file.content_type is None or not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File must be an image")
 
     contents = await file.read()
@@ -78,9 +76,8 @@ async def _read_image(file: UploadFile) -> Image.Image:
         image.load()
         return image.convert("RGB")
     except OSError as exc:
-        raise HTTPException(
-            status_code=400, detail="Invalid image file"
-        ) from exc
+        raise HTTPException(status_code=400, detail="Invalid image file") from exc
+
 
 def _image_response(image: Image.Image) -> Response:
     """Return a PIL image as a PNG HTTP response."""
@@ -88,6 +85,7 @@ def _image_response(image: Image.Image) -> Response:
     image.save(buffer, format="PNG")
     buffer.seek(0)
     return Response(content=buffer.getvalue(), media_type="image/png")
+
 
 @app.post("/predict")
 async def predict_endpoint(
@@ -102,6 +100,7 @@ async def predict_endpoint(
         "predicted_class": predicted,
     }
 
+
 @app.post("/resize")
 async def resize_endpoint(
     file: UploadFile = File(...),
@@ -114,7 +113,7 @@ async def resize_endpoint(
         resized = resize_image(image, width, height)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    
+
     # Convert to PNG for the response
     buffer = io.BytesIO()
     resized.save(buffer, format="PNG")
@@ -127,7 +126,7 @@ async def preprocess_endpoint(file: UploadFile = File(...)) -> Response:
     """Convert an uploaded image to grayscale."""
     image = await _read_image(file)
     gray = to_grayscale(image)
-    
+
     buffer = io.BytesIO()
     gray.save(buffer, format="PNG")
     buffer.seek(0)

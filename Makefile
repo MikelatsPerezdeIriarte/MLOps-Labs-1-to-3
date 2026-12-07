@@ -4,7 +4,7 @@ install:
 	uv sync --locked
 
 lint:
-	uv run pylint mylib cli api tests
+	uv run pylint --rcfile=.pylintrc mylib cli api tests
 
 format:
 	uv run black mylib cli api tests

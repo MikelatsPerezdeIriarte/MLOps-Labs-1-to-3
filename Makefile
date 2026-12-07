@@ -1,4 +1,4 @@
-.PHONY: install lint format format-check test all run-api clean
+.PHONY: install lint format format-check test all run-api clean docker-build docker-run run-gui
 
 install:
 	uv sync --locked
@@ -13,7 +13,7 @@ format-check:
 	uv run black --check mylib cli api tests
 
 test:
-	uv run pytest --cov=mylib --cov=cli --cov=api --cov-report=term-missing
+	uv run pytest --cov=mylib --cov=cli --cov=api --cov=gui --cov-report=term-missing
 
 all: install format-check lint test
 
@@ -23,3 +23,12 @@ run-api:
 clean:
 	rm -rf .pytest_cache .coverage htmlcov
 	find . -type d -name "__pycache__" -exec rm -rf {} +
+
+docker-build:
+	docker build -t mlops-labs:local .
+
+docker-run:
+	docker run --rm -p 8000:8000 mlops-labs:local
+
+run-gui:
+	API_URL=http://localhost:8000 uv run python gui/app.py

@@ -1,0 +1,3 @@
+Upload an image,Prediction,timestamp
+.gradio/flagged/Upload an image/2807169b3006eee836df/test.png,Predicted class: car,2026-12-07 03:30:58.683139
+.gradio/flagged/Upload an image/cc4126e36bf4d0ba8bb1/test.png,Predicted class: person,2026-12-07 03:31:17.444163
